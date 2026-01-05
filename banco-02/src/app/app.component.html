@@ -1,0 +1,17 @@
+<h1>Ejercicio {{ title }}</h1>
+<!-- Muestra el título del ejercicio -->
+
+<h2>Saldo actual banco: {{ saldoBanco }}</h2>
+<!-- Muestra el saldo total del banco -->
+
+<h2>Movimientos</h2>
+<!-- Título de la sección de movimientos -->
+
+ <!-- Enviamos el array de clientes al componente hijo -->
+<app-movimientos
+  [arrayClientes]="clientes"
+ 
+
+  (recalcularSaldo)="recalcularSaldo($event)">
+  <!-- Escuchamos el evento del hijo y llamamos al método del padre -->
+</app-movimientos>

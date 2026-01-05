@@ -1,0 +1,47 @@
+<table> 
+  <!-- Tabla que mostrará los clientes y sus operaciones -->
+
+  <thead> 
+    <!-- Cabecera de la tabla -->
+    <tr>
+      <th>Nombre</th> <!-- Columna para el nombre del cliente -->
+      <th>Saldo</th>  <!-- Columna para el saldo actual -->
+      <th>Operaciones</th> <!-- Columna para los botones de ingreso/extracción -->
+    </tr>
+  </thead>
+
+  <tbody>
+    <!-- Cuerpo de la tabla donde se repiten filas por cada cliente -->
+
+    <tr *ngFor="let cliente of arrayClientes; let i = index">
+      <!-- Recorre el array de clientes: 'cliente' es el objeto actual e 'i' su índice -->
+
+      <td>{{ cliente.nombre }}</td>
+      <!-- Muestra el nombre del cliente -->
+
+      <td [ngClass]="{ 'negativo': cliente.saldo < 0 }">
+  <!-- Si el saldo es negativo, aplica la clase 'negativo' -->
+  {{ cliente.saldo }}
+</td>
+
+      <!-- Muestra el saldo del cliente -->
+
+      <td>
+        <!-- Botón para ingresar 100 € -->
+        <button (click)="operacion(i, 100)">
+          Ingresar 100 €
+        </button>
+
+        <!-- Botón para extraer 100 € (lo activaremos en el siguiente paso) -->
+        <button 
+            *ngIf="cliente.saldo > -1000"
+            (click)="operacion(i, -100)">
+            <!-- con el *ngif Solo aparece si el saldo es mayor que -1000 -->
+            Extraer 100 €
+        </button>
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+
